@@ -1,0 +1,1738 @@
+/* ===========================
+   THEME SYSTEM - Dark & Light Mode
+   =========================== */
+
+/* CSS Variables - Light Mode (Putih & Hitam) */
+:root {
+  /* Warna Dasar - Dominasi Putih */
+  --primary-bg: #ffffff;
+  --secondary-bg: #ffffff;
+  --tertiary-bg: #f5f5f5;
+  
+  /* Teks - Hitam untuk Kontras */
+  --primary-text: #000000;
+  --secondary-text: #333333;
+  --tertiary-text: #666666;
+  
+  /* Borders & Shadows */
+  --border-color: #e0e0e0;
+  --shadow-color: rgba(0, 0, 0, 0.08);
+  
+  /* Accent Colors - Hitam & Putih */
+  --accent-primary: #000000; /* Hitam - Button Utama */
+  --accent-secondary: #000000; /* Hitam - Danger/Delete */
+  --accent-success: #000000; /* Hitam - Success */
+  --accent-warning: #000000; /* Hitam - Warning */
+  --accent-info: #000000; /* Hitam - Info */
+  
+  /* Gradient - Hitam ke Abu-abu */
+  --gradient-primary: linear-gradient(135deg, #000000 0%, #333333 100%);
+  --gradient-accent: linear-gradient(135deg, #1a1a1a 0%, #404040 100%);
+  
+  /* Transitions */
+  --transition-speed: 0.3s;
+}
+
+/* CSS Variables - Dark Mode (Hitam & Putih) */
+html.dark-mode {
+  /* Warna Dasar - Dominasi Hitam */
+  --primary-bg: #1a1a1a;
+  --secondary-bg: #2d2d2d;
+  --tertiary-bg: #3a3a3a;
+  
+  /* Teks - Putih untuk Kontras */
+  --primary-text: #ffffff;
+  --secondary-text: #e0e0e0;
+  --tertiary-text: #b0b0b0;
+  
+  /* Borders & Shadows */
+  --border-color: #404040;
+  --shadow-color: rgba(0, 0, 0, 0.5);
+  
+  /* Accent Colors - Putih & Hitam */
+  --accent-primary: #ffffff; /* Putih - Button Utama */
+  --accent-secondary: #ffffff; /* Putih - Danger/Delete */
+  --accent-success: #ffffff; /* Putih - Success */
+  --accent-warning: #ffffff; /* Putih - Warning */
+  --accent-info: #ffffff; /* Putih - Info */
+  
+  /* Gradient - Putih ke Abu-abu */
+  --gradient-primary: linear-gradient(135deg, #ffffff 0%, #e0e0e0 100%);
+  --gradient-accent: linear-gradient(135deg, #f5f5f5 0%, #cccccc 100%);
+}
+
+/* ===========================
+   GLOBAL STYLES
+   =========================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  transition: background-color var(--transition-speed) ease,
+              color var(--transition-speed) ease;
+}
+
+body {
+  background-color: var(--primary-bg);
+  color: var(--primary-text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+main {
+  transition: background-color var(--transition-speed) ease;
+}
+
+/* ===========================
+   TYPOGRAPHY
+   =========================== */
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--primary-text);
+  transition: color var(--transition-speed) ease;
+}
+
+p {
+  color: var(--secondary-text);
+  transition: color var(--transition-speed) ease;
+}
+
+a {
+  color: var(--primary-text);
+  transition: color var(--transition-speed) ease;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+a:hover {
+  color: var(--primary-text);
+  text-decoration: underline;
+}
+
+/* ===========================
+   TABLE STYLES - LIGHT MODE
+   =========================== */
+
+table thead {
+  background-color: #374151;
+}
+
+table thead th {
+  color: #ffffff !important;
+  background-color: #374151;
+  font-weight: 600;
+}
+
+table tbody tr {
+  border-bottom: 1px solid #e5e7eb;
+}
+
+table tbody tr:hover {
+  background-color: #f9fafb;
+}
+
+table tbody td {
+  color: var(--primary-text);
+  padding: 1.5rem;
+}
+
+/* ===========================
+   NAVBAR STYLES
+   =========================== */
+
+nav, .navbar-custom {
+  background-color: var(--primary-bg);
+  border-bottom: 2px solid var(--primary-text);
+  box-shadow: 0 2px 8px var(--shadow-color);
+  transition: background-color var(--transition-speed) ease,
+              border-color var(--transition-speed) ease,
+              box-shadow var(--transition-speed) ease;
+}
+
+nav a, .navbar-custom a {
+  color: var(--primary-text);
+  transition: color var(--transition-speed) ease;
+  font-weight: 600;
+}
+
+nav a:hover, .navbar-custom a:hover {
+  color: var(--primary-text);
+  text-decoration: underline;
+}
+
+/* Theme Toggle Button */
+.theme-toggle {
+  background: none;
+  border: 2px solid var(--primary-text);
+  cursor: pointer;
+  font-size: 1.25rem;
+  color: var(--primary-text);
+  transition: all var(--transition-speed) ease;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+}
+
+.theme-toggle:hover {
+  background-color: rgba(0, 0, 0, 0.1);
+  transform: rotate(20deg);
+}
+
+html.dark-mode .theme-toggle:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Logo */
+.logo-text {
+  color: var(--primary-text);
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+/* ===========================
+   BUTTONS
+   =========================== */
+
+.btn {
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  transition: all var(--transition-speed) ease;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-primary {
+  background: var(--gradient-primary);
+  color: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  background: linear-gradient(135deg, #1a1a1a 0%, #000000 100%);
+}
+
+.btn-secondary {
+  background-color: var(--secondary-bg);
+  color: var(--primary-text);
+  border: 2px solid var(--primary-text);
+}
+
+.btn-secondary:hover {
+  background-color: var(--primary-text);
+  color: white;
+}
+
+.btn-danger {
+  background-color: var(--primary-text);
+  color: white;
+  border: 2px solid var(--primary-text);
+}
+
+.btn-danger:hover {
+  background-color: transparent;
+  color: var(--primary-text);
+}
+
+.btn-success {
+  background-color: var(--primary-text);
+  color: white;
+  border: 2px solid var(--primary-text);
+}
+
+.btn-success:hover {
+  background-color: transparent;
+  color: var(--primary-text);
+}
+
+/* ===========================
+   CARDS
+   =========================== */
+
+.card {
+  background-color: var(--secondary-bg);
+  border: 2px solid var(--primary-text);
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  transition: all var(--transition-speed) ease;
+  box-shadow: 0 2px 8px var(--shadow-color);
+}
+
+.card:hover {
+  box-shadow: 0 6px 16px var(--shadow-color);
+  transform: translateY(-4px);
+}
+
+.card-header {
+  border-bottom: 2px solid var(--primary-text);
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+}
+
+.card-body {
+  padding: 1rem 0;
+}
+
+.card-footer {
+  border-top: 2px solid var(--primary-text);
+  padding-top: 1rem;
+  margin-top: 1rem;
+}
+
+/* Product Card */
+.product-card {
+  background-color: var(--secondary-bg);
+  border-radius: 1rem;
+  overflow: hidden;
+  transition: all var(--transition-speed) ease;
+  border: 2px solid var(--primary-text);
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 24px var(--shadow-color);
+  border-color: var(--primary-text);
+}
+
+.product-image {
+  width: 100%;
+  height: 200px;
+  background-color: var(--tertiary-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-speed) ease;
+}
+
+.product-card:hover .product-image img {
+  transform: scale(1.05);
+}
+
+.product-info {
+  padding: 1rem;
+}
+
+.product-name {
+  font-weight: 600;
+  color: var(--primary-text);
+  margin-bottom: 0.5rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.product-price {
+  color: var(--primary-text);
+  font-weight: 700;
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.product-desc {
+  color: var(--tertiary-text);
+  font-size: 0.875rem;
+  margin-bottom: 1rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.product-stock {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.stock-available {
+  background-color: rgba(0, 0, 0, 0.1);
+  color: var(--primary-text);
+}
+
+.stock-low {
+  background-color: rgba(0, 0, 0, 0.15);
+  color: var(--primary-text);
+}
+
+.stock-out {
+  background-color: rgba(0, 0, 0, 0.2);
+  color: var(--primary-text);
+}
+
+/* ===========================
+   FORM ELEMENTS
+   =========================== */
+
+input, textarea, select {
+  background-color: var(--secondary-bg);
+  color: var(--primary-text);
+  border: 2px solid var(--primary-text);
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  transition: all var(--transition-speed) ease;
+  font-family: inherit;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--primary-text);
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.1);
+}
+
+input::placeholder {
+  color: var(--tertiary-text);
+}
+
+label {
+  color: var(--primary-text);
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+/* ===========================
+   ALERTS & NOTIFICATIONS
+   =========================== */
+
+.alert {
+  padding: 1rem;
+  border-radius: 0.5rem;
+  margin-bottom: 1rem;
+  border-left: 4px solid var(--primary-text);
+  background-color: rgba(0, 0, 0, 0.05);
+  color: var(--primary-text);
+}
+
+.alert-success {
+  background-color: rgba(0, 0, 0, 0.08);
+  color: var(--primary-text);
+  border-color: var(--primary-text);
+}
+
+.alert-danger {
+  background-color: rgba(0, 0, 0, 0.1);
+  color: var(--primary-text);
+  border-color: var(--primary-text);
+}
+
+.alert-warning {
+  background-color: rgba(0, 0, 0, 0.08);
+  color: var(--primary-text);
+  border-color: var(--primary-text);
+}
+
+.alert-info {
+  background-color: rgba(0, 0, 0, 0.08);
+  color: var(--primary-text);
+  border-color: var(--primary-text);
+}
+
+/* ===========================
+   TABLES
+   =========================== */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--primary-text);
+  border: 2px solid var(--primary-text);
+}
+
+table th {
+  background-color: var(--primary-text);
+  color: white;
+  font-weight: 600;
+  padding: 1rem;
+  text-align: left;
+  border-bottom: 2px solid var(--primary-text);
+  transition: background-color var(--transition-speed) ease;
+}
+
+table td {
+  padding: 1rem;
+  border-bottom: 1px solid var(--primary-text);
+}
+
+table tbody tr:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+/* ===========================
+   MODALS & DROPDOWNS
+   =========================== */
+
+.modal {
+  background-color: var(--primary-bg);
+  border: 2px solid var(--primary-text);
+  border-radius: 1rem;
+  box-shadow: 0 20px 25px -5px var(--shadow-color);
+}
+
+.dropdown-menu {
+  background-color: var(--secondary-bg);
+  border: 2px solid var(--primary-text);
+  border-radius: 0.5rem;
+  box-shadow: 0 10px 15px -3px var(--shadow-color);
+}
+
+.dropdown-menu a, .dropdown-menu button {
+  color: var(--primary-text);
+  transition: background-color var(--transition-speed) ease;
+}
+
+.dropdown-menu a:hover, .dropdown-menu button:hover {
+  background-color: var(--tertiary-bg);
+}
+
+/* ===========================
+   BADGES & TAGS
+   =========================== */
+
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.badge-primary {
+  background: var(--gradient-primary);
+  color: white;
+}
+
+.badge-secondary {
+  background-color: var(--secondary-bg);
+  color: var(--primary-text);
+  border: 2px solid var(--primary-text);
+}
+
+.badge-success {
+  background-color: rgba(0, 0, 0, 0.1);
+  color: var(--primary-text);
+}
+
+.badge-danger {
+  background-color: rgba(0, 0, 0, 0.15);
+  color: var(--primary-text);
+}
+
+/* ===========================
+   PAGINATION
+   =========================== */
+
+.pagination {
+  display: flex;
+  gap: 0.5rem;
+  list-style: none;
+}
+
+.pagination a, .pagination button {
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--primary-text);
+  background-color: var(--secondary-bg);
+  color: var(--primary-text);
+  border-radius: 0.25rem;
+  cursor: pointer;
+  transition: all var(--transition-speed) ease;
+}
+
+.pagination a:hover, .pagination button:hover {
+  background-color: var(--primary-text);
+  color: white;
+  border-color: var(--primary-text);
+}
+
+.pagination .active a, .pagination .active button {
+  background-color: var(--primary-text);
+  color: white;
+  border-color: var(--primary-text);
+}
+
+/* ===========================
+   RESPONSIVE UTILITIES
+   =========================== */
+
+@media (max-width: 768px) {
+  .card {
+    padding: 1rem;
+  }
+  
+  h1 {
+    font-size: 1.75rem;
+  }
+  
+  h2 {
+    font-size: 1.5rem;
+  }
+}
+
+/* ===========================
+   SCROLLBAR STYLING
+   =========================== */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: var(--secondary-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--border-color);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--tertiary-text);
+}
+
+/* ===========================
+   ANIMATION KEYFRAMES
+   =========================== */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease;
+}
+
+.slide-in-right {
+  animation: slideInRight 0.3s ease;
+}
+
+.pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* ===========================
+   UTILITY CLASSES
+   =========================== */
+
+.text-primary {
+  color: var(--primary-text);
+}
+
+.text-secondary {
+  color: var(--secondary-text);
+}
+
+.text-tertiary {
+  color: var(--tertiary-text);
+}
+
+.bg-primary {
+  background-color: var(--primary-bg);
+}
+
+.bg-secondary {
+  background-color: var(--secondary-bg);
+}
+
+.bg-tertiary {
+  background-color: var(--tertiary-bg);
+}
+
+.border-color {
+  border-color: var(--border-color);
+}
+
+.text-accent {
+  color: var(--accent-primary);
+}
+
+.gradient-text {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.mx-auto {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.mt-4 { margin-top: 1rem; }
+.mb-4 { margin-bottom: 1rem; }
+.mt-8 { margin-top: 2rem; }
+.mb-8 { margin-bottom: 2rem; }
+
+.max-w-7xl {
+  max-width: 80rem;
+}
+
+/* ===========================
+   HERO SECTION
+   =========================== */
+
+/* ===========================
+   HERO SECTION
+   =========================== */
+
+.hero-section {
+  background: var(--gradient-primary);
+  padding: 4rem 2rem;
+  border-radius: 1rem;
+  text-align: center;
+  margin-bottom: 3rem;
+  transition: background var(--transition-speed) ease;
+}
+
+.hero-title {
+  color: white;
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  transition: color var(--transition-speed) ease;
+}
+
+.hero-subtitle {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.125rem;
+  transition: color var(--transition-speed) ease;
+}
+
+.hero-btn-primary {
+  background: white;
+  color: var(--accent-primary);
+  transition: all var(--transition-speed) ease;
+}
+
+.hero-btn-primary:hover {
+  background: white;
+  color: var(--accent-primary);
+  opacity: 0.9;
+}
+
+.hero-btn-secondary {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: 2px solid white;
+  transition: all var(--transition-speed) ease;
+}
+
+.hero-btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+  color: white;
+}
+
+/* Dark Mode Hero Section */
+html.dark-mode .hero-section {
+  background: var(--gradient-primary);
+}
+
+html.dark-mode .hero-title {
+  color: #000000;
+}
+
+html.dark-mode .hero-subtitle {
+  color: #000000 !important;
+}
+
+html.dark-mode .hero-btn-primary {
+  background: #000000;
+  color: white;
+}
+
+html.dark-mode .hero-btn-primary:hover {
+  background: #1a1a1a;
+  color: white;
+}
+
+html.dark-mode .hero-btn-secondary {
+  background-color: rgba(0, 0, 0, 0.2);
+  color: #000000;
+  border: 2px solid #000000;
+}
+
+html.dark-mode .hero-btn-secondary:hover {
+  background-color: rgba(0, 0, 0, 0.3);
+  color: #000000;
+}
+
+/* ===========================
+   FOOTER
+   =========================== */
+
+footer {
+  background-color: var(--secondary-bg);
+  border-top: 2px solid var(--primary-text);
+  color: var(--primary-text);
+  transition: background-color var(--transition-speed) ease;
+}
+
+footer a {
+  color: var(--primary-text);
+  text-decoration: underline;
+}
+
+footer a:hover {
+  color: var(--primary-text);
+  opacity: 0.7;
+}
+
+/* ===========================
+   DARK MODE TEXT COLOR ADJUSTMENTS
+   =========================== */
+
+/* Text Gray Colors - Light Mode (Hitam) */
+.text-gray-900 {
+  color: #111827;
+}
+
+.text-gray-800 {
+  color: #1f2937;
+}
+
+.text-gray-700 {
+  color: #374151;
+}
+
+.text-gray-600 {
+  color: #4b5563;
+}
+
+.text-gray-500 {
+  color: #6b7280;
+}
+
+/* Text Gray Icon Colors - Light Mode (Abu-abu) */
+.text-gray-400 {
+  color: #9ca3af;
+}
+
+.text-gray-300 {
+  color: #d1d5db;
+}
+
+/* Dark Mode - Override Text Gray Colors to White */
+html.dark-mode .text-gray-900,
+html.dark-mode .text-gray-800,
+html.dark-mode .text-gray-700,
+html.dark-mode .text-gray-600,
+html.dark-mode .text-gray-500,
+html.dark-mode .text-gray-400,
+html.dark-mode .text-gray-300 {
+  color: #ffffff !important;
+}
+
+/* Additional text color adjustments */
+html.dark-mode .text-gray-50 {
+  color: #ffffff !important;
+}
+
+html.dark-mode .text-gray-100 {
+  color: #e5e7eb !important;
+}
+
+html.dark-mode p {
+  color: var(--primary-text) !important;
+}
+
+html.dark-mode span {
+  color: var(--primary-text) !important;
+}
+
+/* Breadcrumb styling for dark mode */
+html.dark-mode .bg-gray-50 {
+  background-color: #2d2d2d;
+}
+
+html.dark-mode nav.flex.text-sm {
+  color: var(--tertiary-text);
+}
+
+html.dark-mode nav.flex.text-sm a {
+  color: var(--secondary-text);
+}
+
+html.dark-mode nav.flex.text-sm a:hover {
+  color: #6b9fff;
+}
+
+/* Button styling for dark mode */
+html.dark-mode .hover\:bg-gray-100:hover {
+  background-color: #3a3a3a;
+}
+
+/* Product detail section background adjustments */
+html.dark-mode .bg-gray-100 {
+  background-color: #3a3a3a;
+}
+
+html.dark-mode .bg-gray-200 {
+  background-color: #404040;
+}
+
+/* ===========================
+   RELATED PRODUCTS (PRODUK SERUPA) - DARK MODE
+   =========================== */
+
+/* Product cards styling for dark mode */
+html.dark-mode .bg-white {
+  background-color: #2d2d2d;
+}
+
+html.dark-mode a.bg-white {
+  background-color: #2d2d2d;
+  border: 1px solid #404040;
+}
+
+html.dark-mode a.bg-white:hover {
+  background-color: #363636;
+  border-color: #505050;
+}
+
+/* Ensure text in related products cards is visible */
+html.dark-mode a.bg-white .text-gray-800 {
+  color: #ffffff !important;
+}
+
+html.dark-mode a.bg-white .text-blue-600 {
+  color: #6b9fff !important;
+}
+
+html.dark-mode a.bg-white h3 {
+  color: #ffffff !important;
+}
+
+html.dark-mode a.bg-white span {
+  color: #6b9fff !important;
+}
+
+/* Heading untuk related products */
+html.dark-mode h2 {
+  color: #ffffff !important;
+}
+
+/* ===========================
+   CATEGORY BADGE - DARK MODE
+   =========================== */
+
+/* Category badge styling for dark mode */
+html.dark-mode .bg-blue-100 {
+  background-color: #dbeafe !important;
+}
+
+html.dark-mode .text-blue-700 {
+  color: #000000 !important;
+}
+
+/* ===========================
+   STOCK STATUS BADGE - DARK MODE
+   =========================== */
+
+/* Green stock status badge for dark mode */
+html.dark-mode .bg-green-100 {
+  background-color: #dcfce7 !important;
+}
+
+html.dark-mode .text-green-700 {
+  color: #000000 !important;
+}
+
+html.dark-mode .bg-green-100 span {
+  color: #000000 !important;
+}
+
+html.dark-mode .bg-green-100 strong {
+  color: #000000 !important;
+}
+
+html.dark-mode .bg-green-100 i {
+  color: #000000 !important;
+}
+
+/* Red stock status badge for dark mode */
+html.dark-mode .bg-red-100 {
+  background-color: #fee2e2 !important;
+}
+
+html.dark-mode .text-red-700 {
+  color: #000000 !important;
+}
+
+html.dark-mode .text-red-800 {
+  color: #000000 !important;
+}
+
+html.dark-mode .bg-red-100 span {
+  color: #000000 !important;
+}
+
+html.dark-mode .bg-red-100 strong {
+  color: #000000 !important;
+}
+
+html.dark-mode .bg-red-100 i {
+  color: #000000 !important;
+}
+
+/* ===========================
+   TABLE STYLING - DARK MODE
+   =========================== */
+
+/* Table header background and text */
+html.dark-mode table thead {
+  background-color: #3a3a3a;
+}
+
+html.dark-mode table thead th {
+  color: #ffffff !important;
+  background-color: #3a3a3a;
+}
+
+/* Table row hover effect for dark mode */
+html.dark-mode table tbody tr:hover {
+  background-color: #363636;
+}
+
+/* Table body text colors */
+html.dark-mode table tbody td {
+  color: #ffffff !important;
+}
+
+html.dark-mode table tbody tr td p {
+  color: #ffffff !important;
+}
+
+html.dark-mode table tbody tr td span {
+  color: #ffffff !important;
+}
+
+/* Status badges in table - dark mode adjustments */
+html.dark-mode .bg-yellow-100 {
+  background-color: #fef3c7 !important;
+}
+
+html.dark-mode .text-yellow-800 {
+  color: #000000 !important;
+}
+
+html.dark-mode .bg-blue-100 {
+  background-color: #dbeafe !important;
+}
+
+html.dark-mode .text-blue-800 {
+  color: #000000 !important;
+}
+
+html.dark-mode .bg-purple-100 {
+  background-color: #f3e8ff !important;
+}
+
+html.dark-mode .text-purple-800 {
+  color: #000000 !important;
+}
+
+html.dark-mode .bg-gray-100 {
+  background-color: #f3f4f6 !important;
+}
+
+html.dark-mode .text-gray-800 {
+  color: #000000 !important;
+}
+
+/* ===========================
+   FEATURED PRODUCTS (PRODUK UNGGULAN) - DARK MODE
+   =========================== */
+
+/* Badge styling for dark mode */
+html.dark-mode .badge-primary {
+  color: #000000 !important;
+}
+
+/* Eye icon button for dark mode */
+html.dark-mode .btn.btn-primary i {
+  color: #000000 !important;
+}
+
+html.dark-mode .btn.btn-primary {
+  background-color: var(--accent-primary) !important;
+}
+
+/* View All Products button for dark mode */
+html.dark-mode a[style*="gradient"] {
+  color: #000000 !important;
+}
+
+html.dark-mode .inline-block.text-white {
+  color: #000000 !important;
+}
+
+/* ===========================
+   DARK MODE - ORDER DETAIL PAGE
+   =========================== */
+
+/* Fix text color on order detail page in dark mode */
+html.dark-mode .bg-blue-50 {
+  background-color: #2d2d2d !important;
+}
+
+html.dark-mode .bg-blue-50 .text-gray-600 {
+  color: #e0e0e0 !important;
+}
+
+html.dark-mode .bg-blue-50 .text-gray-900 {
+  color: #ffffff !important;
+}
+
+html.dark-mode .text-gray-600 {
+  color: #e0e0e0 !important;
+}
+
+html.dark-mode .text-gray-900 {
+  color: #ffffff !important;
+}
+
+html.dark-mode .bg-gray-50 {
+  background-color: #2d2d2d !important;
+}
+
+html.dark-mode .border-blue-200 {
+  border-color: #404040 !important;
+}
+
+/* Status badges dark mode fix */
+html.dark-mode .bg-yellow-100 {
+  background-color: #4a4400 !important;
+}
+
+html.dark-mode .text-yellow-800 {
+  color: #ffd700 !important;
+}
+
+html.dark-mode .bg-blue-100 {
+  background-color: #003d5c !important;
+}
+
+html.dark-mode .text-blue-800 {
+  color: #87ceeb !important;
+}
+
+html.dark-mode .bg-purple-100 {
+  background-color: #4a0080 !important;
+}
+
+html.dark-mode .text-purple-800 {
+  color: #da70d6 !important;
+}
+
+html.dark-mode .bg-green-100 {
+  background-color: #004d00 !important;
+}
+
+html.dark-mode .text-green-800 {
+  color: #00ff00 !important;
+}
+
+html.dark-mode .bg-red-100 {
+  background-color: #5c0000 !important;
+}
+
+html.dark-mode .text-red-800 {
+  color: #ff6b6b !important;
+}
+
+html.dark-mode .bg-gray-100 {
+  background-color: #2d2d2d !important;
+}
+
+html.dark-mode .text-gray-800 {
+  color: #e0e0e0 !important;
+}
+
+/* Order total section - keep text white in light mode */
+.bg-gradient-to-r.from-blue-600.to-indigo-600 h3,
+.bg-gradient-to-r.from-blue-600.to-indigo-600 p {
+  color: #ffffff !important;
+}
+
+/* ===========================
+   DARK MODE - STATUS PESANAN SECTION
+   =========================== */
+
+/* Status section background in dark mode */
+html.dark-mode .status-section {
+  background-color: #1a1a1a !important;
+}
+
+html.dark-mode .status-section h3 {
+  color: #ffffff !important;
+}
+
+/* Status cards in dark mode - change to black background with white text */
+html.dark-mode .status-card {
+  background-color: #000000 !important;
+  border-color: #404040 !important;
+}
+
+html.dark-mode .status-card p {
+  color: #ffffff !important;
+}
+
+html.dark-mode .status-card .text-gray-900 {
+  color: #ffffff !important;
+}
+
+html.dark-mode .status-card .text-gray-600 {
+  color: #e0e0e0 !important;
+}
+
+/* Status card numbers styling in dark mode */
+html.dark-mode .status-card .text-yellow-600 {
+  color: #ffd700 !important;
+}
+
+html.dark-mode .status-card .text-blue-600 {
+  color: #87ceeb !important;
+}
+
+html.dark-mode .status-card .text-purple-600 {
+  color: #da70d6 !important;
+}
+
+html.dark-mode .status-card .text-green-600 {
+  color: #00ff00 !important;
+}
+
+/* ===========================
+   ORDER DETAIL - MODERN STATUS TIMELINE
+   =========================== */
+
+/* Status timeline animations */
+@keyframes statusPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(59, 130, 246, 0);
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+/* Apply animations to status elements */
+.animate-pulse {
+  animation: statusPulse 2s infinite;
+}
+
+/* Order header animation */
+.border-t-4.border-blue-600 {
+  animation: slideInUp 0.6s ease-out;
+}
+
+/* Status circle with current state animation */
+.status-circle-active {
+  animation: fadeInScale 0.4s ease-out;
+}
+
+/* Modern status badge styling */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px;
+  font-weight: 700;
+  font-size: 0.875rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.status-badge:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Timeline connector line animation */
+.timeline-connector {
+  animation: slideInUp 0.8s ease-out forwards;
+  opacity: 0;
+}
+
+.timeline-connector:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.timeline-connector:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.timeline-connector:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+/* Status icon styling */
+.status-icon-wrapper {
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.status-icon-wrapper:hover {
+  transform: scale(1.1);
+}
+
+.status-icon-wrapper.active {
+  animation: fadeInScale 0.5s ease-out;
+}
+
+/* Cancelled order display */
+.cancelled-order-display {
+  animation: slideInUp 0.6s ease-out;
+}
+
+/* Dark mode adjustments for timeline */
+html.dark-mode .border-t-4.border-blue-600 {
+  border-top-color: #3b82f6 !important;
+}
+
+html.dark-mode .bg-amber-100,
+html.dark-mode .bg-blue-100,
+html.dark-mode .bg-purple-100,
+html.dark-mode .bg-green-100 {
+  background-color: rgba(59, 130, 246, 0.1) !important;
+}
+
+html.dark-mode .text-amber-800,
+html.dark-mode .text-blue-800,
+html.dark-mode .text-purple-800,
+html.dark-mode .text-green-800 {
+  color: #e0e0e0 !important;
+}
+
+/* Status circle colors in dark mode */
+html.dark-mode .bg-amber-500 {
+  background-color: #fbbf24 !important;
+}
+
+html.dark-mode .bg-amber-100 {
+  background-color: rgba(251, 191, 36, 0.1) !important;
+}
+
+html.dark-mode .text-red-800 {
+  color: #ef5350 !important;
+}
+
+html.dark-mode .bg-red-50 {
+  background-color: rgba(239, 83, 80, 0.1) !important;
+}
+
+html.dark-mode .border-red-300 {
+  border-color: #ef5350 !important;
+}
+
+/* Enhanced responsive design for timeline */
+@media (max-width: 768px) {
+  .status-badge {
+    padding: 0.5rem 1rem;
+    font-size: 0.75rem;
+  }
+  
+  .status-icon-wrapper {
+    width: 3rem;
+    height: 3rem;
+  }
+  
+  .status-icon-wrapper i {
+    font-size: 1.25rem;
+  }
+}
+
+/* ===========================
+   ORDER DETAIL - MODERN TABLE & PRICING
+   =========================== */
+
+/* Modern Table Styling */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table thead {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+table thead th {
+  color: white;
+  padding: 1rem;
+  font-weight: 700;
+  text-align: left;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+table tbody tr {
+  border-bottom: 1px solid #e5e7eb;
+  transition: all 0.3s ease;
+}
+
+table tbody tr:hover {
+  background-color: #f0f4ff;
+  box-shadow: inset 0 0 10px rgba(102, 126, 234, 0.1);
+}
+
+table tbody td {
+  padding: 1rem;
+  font-size: 0.95rem;
+}
+
+/* Price Breakdown Styling */
+.price-breakdown-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  transition: all 0.3s ease;
+}
+
+.price-breakdown-item:hover {
+  transform: translateX(5px);
+}
+
+/* Order Total Highlight */
+.order-total-section {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 0.75rem;
+  padding: 2rem;
+  color: white;
+  box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+  animation: slideInUp 0.6s ease-out;
+}
+
+.order-total-amount {
+  font-size: 2.5rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, #ffffff, #f0f4ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Item Row Styling */
+.order-item-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  transition: all 0.3s ease;
+}
+
+.order-item-row:hover {
+  background-color: #f9fafb;
+  transform: translateX(5px);
+}
+
+.order-item-image {
+  width: 4rem;
+  height: 4rem;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 2px solid #e5e7eb;
+  transition: border-color 0.3s ease;
+}
+
+.order-item-row:hover .order-item-image {
+  border-color: #667eea;
+}
+
+.order-item-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.quantity-badge {
+  background-color: #dbeafe;
+  color: #1e40af;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 0.875rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.subtotal-price {
+  color: #667eea;
+  font-weight: 700;
+  font-size: 1.125rem;
+}
+
+/* Shipping Info Cards */
+.shipping-info-card {
+  background-color: white;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  border: 2px solid #e5e7eb;
+  transition: all 0.3s ease;
+}
+
+.shipping-info-card:hover {
+  border-color: #667eea;
+  box-shadow: 0 8px 16px rgba(102, 126, 234, 0.15);
+  transform: translateY(-2px);
+}
+
+/* Dark Mode Table */
+html.dark-mode table thead {
+  background: linear-gradient(135deg, #444 0%, #222 100%);
+}
+
+html.dark-mode table thead th {
+  color: #f0f0f0;
+}
+
+html.dark-mode table tbody tr {
+  border-bottom-color: #404040;
+}
+
+html.dark-mode table tbody tr:hover {
+  background-color: rgba(102, 126, 234, 0.15);
+}
+
+html.dark-mode table tbody td {
+  color: #e0e0e0;
+}
+
+html.dark-mode .price-breakdown-item {
+  color: #e0e0e0;
+}
+
+html.dark-mode .order-total-section {
+  background: linear-gradient(135deg, #444 0%, #222 100%);
+}
+
+html.dark-mode .shipping-info-card {
+  background-color: #1a1a1a;
+  border-color: #404040;
+  color: #e0e0e0;
+}
+
+html.dark-mode .shipping-info-card:hover {
+  border-color: #667eea;
+}
+
+html.dark-mode .quantity-badge {
+  background-color: rgba(102, 126, 234, 0.2);
+  color: #87ceeb;
+}
+
+/* Responsive Tables */
+@media (max-width: 768px) {
+  table {
+    font-size: 0.75rem;
+  }
+
+  table thead th,
+  table tbody td {
+    padding: 0.5rem;
+  }
+
+  .order-total-amount {
+    font-size: 1.75rem;
+  }
+
+  .shipping-info-card {
+    padding: 1rem;
+  }
+}
+
+/* ===========================
+   FILTER CARD STYLING
+   =========================== */
+
+.filter-card {
+  animation: slideInRight 0.4s ease-out;
+  transition: all var(--transition-speed) ease;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.filter-card:hover {
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12) !important;
+  transform: translateY(-2px);
+}
+
+.filter-category-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.filter-category-btn::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 3px;
+  height: 100%;
+  background: transparent;
+  transition: background 0.3s ease;
+}
+
+.filter-category-btn:hover::before {
+  background: var(--accent-primary);
+}
+
+.category-filter {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-color) transparent;
+}
+
+.category-filter::-webkit-scrollbar {
+  width: 6px;
+}
+
+.category-filter::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.category-filter::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 3px;
+}
+
+.category-filter::-webkit-scrollbar-thumb:hover {
+  background: var(--tertiary-text);
+}
+
+/* Light Mode Adjustments for Filter */
+:root .filter-card {
+  transition: all var(--transition-speed) ease;
+}
+
+:root .filter-category-btn {
+  background-color: #f0f0f0;
+  border: 1px solid transparent;
+}
+
+:root .filter-category-btn:hover {
+  background-color: #e8e8e8;
+}
+
+/* Dark Mode Adjustments for Filter */
+html.dark-mode .filter-card {
+  transition: all var(--transition-speed) ease;
+}
+
+html.dark-mode .filter-category-btn {
+  background-color: #3a3a3a;
+  border: 1px solid #404040;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+html.dark-mode .filter-category-btn:hover {
+  background-color: #404040;
+  border-color: #505050;
+}
+
+

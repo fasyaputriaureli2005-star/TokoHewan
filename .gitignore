@@ -1,0 +1,27 @@
+# Database & Configuration
+config/config.php
+config/database.php
+.env
+.env.local
+
+# OS & Editor
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Cache & Temp
+*.log
+*.tmp
+node_modules/
+vendor/
+
+# Composer
+composer.lock
+
+# Session & Upload temps
+sessions/
+tmp/
+temp/
